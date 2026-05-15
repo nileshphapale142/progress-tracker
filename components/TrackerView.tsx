@@ -5,6 +5,7 @@ import { Tracker, Row, Column } from '@/lib/types'
 import { generateId, getStatusColor } from '@/lib/utils'
 import { Plus, Trash2, ChevronDown } from 'lucide-react'
 import ColumnManager from './ColumnManager'
+import ExportImport from './ExportImport'
 
 interface TrackerViewProps {
   tracker: Tracker
@@ -76,6 +77,7 @@ export default function TrackerView({ tracker, onUpdate }: TrackerViewProps) {
       <div className="flex justify-between items-center mb-6">
         <h2 className="text-2xl font-bold">{tracker.name}</h2>
         <div className="flex gap-2">
+          <ExportImport tracker={tracker} onImport={onUpdate} />
           <button
             onClick={() => setShowColumnManager(!showColumnManager)}
             className="flex items-center gap-2 px-4 py-2 rounded-lg border border-border text-foreground hover:bg-black/30 transition-colors"

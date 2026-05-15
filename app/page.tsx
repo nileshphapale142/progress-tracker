@@ -7,11 +7,14 @@ import { createTrackerFromTemplate, generateId } from '@/lib/utils'
 import TrackerView from '@/components/TrackerView'
 import TrackerList from '@/components/TrackerList'
 import Dashboard from '@/components/Dashboard'
+import ProblemTimer from '@/components/ProblemTimer'
+import { Clock } from 'lucide-react'
 
 export default function Home() {
   const [trackers, setTrackers] = useLocalStorage<Tracker[]>('trackers', [])
   const [activeTrackerId, setActiveTrackerId] = useLocalStorage<string | null>('activeTrackerId', null)
   const [view, setView] = useLocalStorage<'list' | 'tracker' | 'dashboard'>('view', 'list')
+  const [showTimer, setShowTimer] = useLocalStorage<boolean>('showTimer', false)
   const [isLoaded, setIsLoaded] = useState(false)
 
   useEffect(() => {
@@ -43,10 +46,27 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <ProblemTimer isVisible={showTimer} />
+      
       <header className="border-b border-border bg-black/50 backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-4 py-6">
-          <h1 className="text-3xl font-bold">Interview Preparation Tracker</h1>
-          <p className="text-muted-foreground mt-1">Track your progress across different problem sets and topics</p>
+        <div className="max-w-7xl mx-auto px-4 py-6 flex justify-between items-start">
+          <div>
+            <h1 className="text-3xl font-bold">Interview Preparation Tracker</h1>
+            <p className="text-muted-foreground mt-1">Track your progress across different problem sets and topics</p>
+          </div>
+          {view === 'tracker' && (
+            <button
+              onClick={() => setShowTimer(!showTimer)}
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${
+                showTimer
+                  ? 'bg-primary text-primary-foreground hover:bg-primary/90'
+                  : 'border border-border text-foreground hover:bg-black/30'
+              }`}
+            >
+              <Clock className="w-4 h-4" />
+              Timer
+            </button>
+          )}
         </div>
       </header>
 

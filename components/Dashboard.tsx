@@ -2,7 +2,9 @@
 
 import { Tracker, Row } from '@/lib/types'
 import { getTrackerStats } from '@/lib/utils'
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts'
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line, Legend } from 'recharts'
+import ContributionHeatmap from './ContributionHeatmap'
+import StatsCard from './StatsCard'
 
 interface DashboardProps {
   tracker: Tracker
@@ -159,6 +161,38 @@ export default function Dashboard({ tracker }: DashboardProps) {
       {stats.totalProblems === 0 && (
         <div className="text-center py-12 text-muted-foreground">
           <p>No data available yet. Add some problems to your tracker to see analytics!</p>
+        </div>
+      )}
+
+      {/* Contribution Heatmap */}
+      <div className="mt-8">
+        <ContributionHeatmap tracker={tracker} />
+      </div>
+
+      {/* Additional Stats */}
+      {stats.totalProblems > 0 && (
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="p-6 rounded-lg border border-border bg-black/30">
+            <div className="text-sm text-muted-foreground mb-2">Avg Problems per Status</div>
+            <div className="text-2xl font-semibold">
+              {(stats.totalProblems / 3).toFixed(1)}
+            </div>
+            <p className="text-xs text-muted-foreground mt-2">Per status category</p>
+          </div>
+          <div className="p-6 rounded-lg border border-border bg-black/30">
+            <div className="text-sm text-muted-foreground mb-2">Need Review Rate</div>
+            <div className="text-2xl font-semibold text-yellow-400">
+              {stats.totalProblems > 0 ? ((stats.reviewAgain / stats.totalProblems) * 100).toFixed(1) : 0}%
+            </div>
+            <p className="text-xs text-muted-foreground mt-2">Of all problems</p>
+          </div>
+          <div className="p-6 rounded-lg border border-border bg-black/30">
+            <div className="text-sm text-muted-foreground mb-2">Success Rate</div>
+            <div className="text-2xl font-semibold text-green-400">
+              {stats.totalProblems > 0 ? ((stats.solved / stats.totalProblems) * 100).toFixed(1) : 0}%
+            </div>
+            <p className="text-xs text-muted-foreground mt-2">Successfully solved</p>
+          </div>
         </div>
       )}
     </div>
